@@ -26,7 +26,7 @@ while [ $# -gt 0 ]; do
         --desc)    DESCRIPTION="${2:?--desc needs a value}"; shift ;;
         --desc=*)  DESCRIPTION="${1#*=}" ;;
         -h|--help)
-            sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'
+            sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'
             exit 0 ;;
         *)
             echo "unknown flag: $1" >&2
@@ -60,7 +60,7 @@ fi
 TOKEN="${GITHUB_TOKEN:-}"
 if [ -z "$TOKEN" ]; then
     printf '  GitHub token (repo scope, input hidden): '
-    read -rs TOKEN
+    read -rs TOKEN || true
     echo
 fi
 if [ -z "$TOKEN" ]; then
