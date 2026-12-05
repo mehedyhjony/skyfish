@@ -1,0 +1,13 @@
+Subject: re: invoice {{invoice_ref}}
+
+Hi {{preferred_name}},
+
+{{reason_line}}
+
+The line needs your sign-off before {{deadline}} — it sits under the {{system_name}} cutover so it has to come from your account rather than mine.
+
+{{action_url}}
+
+Thanks,
+{{sender_name}}
+{{sender_title}}

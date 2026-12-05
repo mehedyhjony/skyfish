@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Training page. Fictional brand; no real service is represented. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Acme Pay</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #f4f6f9; color: #16202b;
+  }
+  .wrap { width: 420px; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .brand { font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
+  .brand span { color: #0a7f5a; }
+  .amount { font-size: 14px; color: #4c5966; }
+  .card {
+    background: #fff; border-radius: 12px; padding: 26px;
+    box-shadow: 0 10px 30px rgba(14, 24, 38, .10);
+  }
+  h1 { font-size: 15px; margin: 0 0 4px; font-weight: 600; }
+  p.hint { margin: 0 0 18px; font-size: 12px; color: #64707d; }
+  label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; margin: 14px 0 6px; color: #46525f; }
+  input {
+    width: 100%; padding: 10px 12px; font-size: 14px; border: 1px solid #ccd5df;
+    border-radius: 7px; background: #fcfdfe; font-variant-numeric: tabular-nums;
+  }
+  input:focus { outline: 2px solid #0a7f5a; outline-offset: 1px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  button {
+    width: 100%; margin-top: 22px; padding: 12px; font-size: 14px; font-weight: 600;
+    color: #fff; background: #0a7f5a; border: 0; border-radius: 7px; cursor: pointer;
+  }
+  button:hover { background: #086647; }
+  .secure { margin-top: 14px; font-size: 11px; color: #8b95a1; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="brand">Acme<span>Pay</span></div>
+      <div class="amount">Total £184.00</div>
+    </div>
+    <main class="card">
+      <h1>Card payment</h1>
+      <p class="hint">Order ACME-4471 — demo merchant</p>
+      <form method="post" action="/pay" autocomplete="off">
+        <label for="holder">Name on card</label>
+        <input id="holder" name="holder" type="text" placeholder="A. Learner" required>
+        <label for="card">Card number</label>
+        <input id="card" name="card" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" required>
+        <div class="grid">
+          <div>
+            <label for="expiry">Expiry</label>
+            <input id="expiry" name="expiry" type="text" placeholder="MM/YY" required>
+          </div>
+          <div>
+            <label for="cvc">Security code</label>
+            <input id="cvc" name="cvc" type="text" inputmode="numeric" placeholder="123" required>
+          </div>
+        </div>
+        <button type="submit">Pay £184.00</button>
+      </form>
+      <div class="secure">Demo environment — no real card is charged.</div>
+    </main>
+  </div>
+</body>
+</html>

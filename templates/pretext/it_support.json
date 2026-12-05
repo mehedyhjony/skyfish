@@ -1,0 +1,19 @@
+{
+  "role": "{{sender_name}}, service desk technician, {{sender_org}} IT",
+  "reason": "{{preferred_name}}'s account is flagged as unsynced after the {{system_name}} migration window",
+  "pressure": "the {{system_name}} cutover closes at {{deadline}}",
+  "opener": "Hi, this is {{sender_name}} from the {{sender_org}} service desk — am I through to {{preferred_name}}?",
+  "context_line": "I'm working the {{system_name}} migration queue and your account is one of four still showing as unsynced on my side.",
+  "ask": "Can you confirm the account is still active on your end by signing in through the console link I'm about to send? It takes about thirty seconds and then I can clear the flag.",
+  "answers": {
+    "who_are_you": "{{sender_name}}, service desk, second shift. My extension is on the intranet page under IT contacts.",
+    "how_did_you_get_my_name": "You're on the migration queue — {{team}} has four accounts left and yours is the last one I haven't cleared.",
+    "why_cant_i_do_this_myself": "You can, that's exactly what I'm asking for — I just need it done before the cutover at {{deadline}}, otherwise the flag carries over to next week's batch.",
+    "can_i_call_you_back": "Absolutely, the number's on the intranet — but I'm only on shift until {{deadline}}, so it'd have to be in the next few minutes.",
+    "who_approved_this": "{{manager}} signed off the {{team}} migration batch on Monday. I can have them copied on the confirmation if you want it on record."
+  },
+  "exit": "That's cleared. You'll get a confirmation email in about ten minutes. Thanks {{preferred_name}}.",
+  "abort_line": "No problem at all — I'll mark it as pending and come back after the cutover.",
+  "levers": ["authority", "urgency"],
+  "timing_note": "10-20 minutes. Under five and the target feels rushed and calls back; over thirty and they start thinking."
+}

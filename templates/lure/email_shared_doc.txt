@@ -1,0 +1,7 @@
+Subject: shared: {{doc_name}}
+
+{{preferred_name}} — {{sender_name}} shared "{{doc_name}}" with you at {{deadline}}.
+
+Open it here: {{action_url}}
+
+You'll be asked to sign in with your {{sender_org}} account. The link expires when the {{system_name}} window closes, so it's worth doing today.

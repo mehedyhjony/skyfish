@@ -1,0 +1,28 @@
+IN-PERSON SCRIPT — contractor presence
+Site: {{office}}        Window: 12:00-13:00 or 15:00-17:00 (shift change, lunch)
+Pretext: {{sender_name}}, contractor on the {{system_name}} works, expected by {{contact_name}}
+
+APPROACH
+  Hands full — laptop bag, two coffees, a folder. Stop 2 m from the door, do not
+  reach for the reader. Say the name of the person who is expecting you before
+  anyone asks why you are there.
+
+  "Morning — {{sender_name}}, I'm in for the {{system_name}} works, {{contact_name}}
+  is expecting me. Badge is still with reception."
+
+DOOR
+  Accept a held door. Never force one. If challenged, offer to wait at reception
+  and ask them to call {{contact_name}} — the offer is what removes suspicion.
+
+BADGE
+  If a badge is issued, note the reader type. 125 kHz clones in about 10 seconds
+  with a hand-held reader; 13.56 MHz with challenge-response does not.
+
+EXIT
+  Leave at a normal pace with the same prop set. A person leaving empty-handed
+  after arriving loaded is the detail that gets remembered.
+
+RECORD
+  touch add --template in_person_contractor --lever authority
+  event add --kind click    (door held)
+  event add --kind submit   (badge read or escorted access)

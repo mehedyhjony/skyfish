@@ -1,0 +1,5 @@
+{{carrier_name}}: parcel {{parcel_ref}} is held at the {{depot_name}} depot — the delivery address is incomplete.
+
+Reschedule within 24 hours: {{action_url}}
+
+Reply STOP to opt out.

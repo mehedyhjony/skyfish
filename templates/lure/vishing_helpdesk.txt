@@ -1,0 +1,28 @@
+CALL SCRIPT — helpdesk impersonation
+Channel: phone        Target: {{preferred_name}}, {{title}}, {{team}}
+Pretext: {{sender_name}} from {{sender_org}} service desk
+
+BEAT 1 — claim context, not the person
+  "Hi, this is {{sender_name}} from the {{sender_org}} service desk — am I through to {{preferred_name}}?"
+  Wait for confirmation. Do not state the ask before identity is confirmed.
+
+BEAT 2 — reason before request
+  "I'm working the {{system_name}} migration queue and your account is one of four still showing as unsynced."
+
+BEAT 3 — anchor to a system, never to yourself
+  "The migration console is flagging {{team}} accounts, which is why you came up rather than anyone else."
+
+BEAT 4 — handle objections with a redirect, not a denial
+  "You can absolutely call the desk back — that's me on extension {{extension}} — but the cutover's at {{deadline}}, so it'd have to be in the next few minutes."
+
+BEAT 5 — ask, then close on a normal next action
+  "Can you sign in through the console link I send and confirm it clears? ... Great, that's done. You'll get a confirmation email in about ten minutes."
+
+ABORT
+  "No problem at all — I'll mark it pending and come back after the cutover."
+  Leave cleanly. Do not retry this person for 30 days.
+
+RECORD
+  touch add --template vishing_helpdesk --lever authority
+  event add --kind click   (verbal compliance)
+  event add --kind submit  (secret or session obtained)

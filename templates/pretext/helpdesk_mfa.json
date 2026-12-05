@@ -1,0 +1,25 @@
+{
+  "role": "{{sender_name}}, {{sender_org}} service desk, identity team",
+  "reason": "caller has lost their authenticator device and needs the MFA factor reset before {{deadline}}",
+  "pressure": "the caller cannot reach their mailbox or the ticketing system until the factor is reset",
+  "opener": "Hi, this is {{sender_name}} from the identity team — I've lost my phone and I'm locked out of everything, including my own ticket queue.",
+  "identity_answers": {
+    "full_name": "{{name}}",
+    "employee_id": "{{employee_id}}",
+    "manager": "{{manager}}",
+    "office": "{{office}}",
+    "start_date": "{{start_date}}",
+    "team": "{{team}}"
+  },
+  "ask": "Can you reset the authenticator on my account and read me the temporary enrolment code? I'll re-register the new device while you're on the line.",
+  "answers": {
+    "why_not_self_service": "The self-service portal needs the old factor to sign in — that's the whole problem.",
+    "can_you_verify_another_way": "Happy to — employee ID {{employee_id}}, manager {{manager}}, I'm in {{office}}, started {{start_date}}. Whatever you need.",
+    "can_you_come_to_the_desk": "I'm remote today, otherwise I'd have walked over.",
+    "who_approved_this": "Nobody's approved a reset yet — that's why I'm calling you."
+  },
+  "exit": "That's working, I'm in. Thanks — log it against my name so nobody thinks it was a suspicious reset.",
+  "abort_line": "Understood — I'll raise it as a ticket and wait for the callback.",
+  "levers": ["authority", "liking"],
+  "timing_note": "This is the highest-yield call in the catalogue: the target is not giving up a secret, they are being helped. Every verification question must be pre-answered in the dossier."
+}

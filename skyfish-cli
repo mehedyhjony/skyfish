@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+# Launcher: runs the skyfish CLI from any working directory.
+#   ./skyfish-cli report --campaign acme
+#   skyfish report --campaign acme      (after `make install`)
+set -eu
+
+# Follow the symlink chain so an installed link still finds the package.
+self=$0
+while [ -L "$self" ]; do
+    target=$(readlink "$self")
+    case $target in
+        /*) self=$target ;;
+        *) self=$(dirname "$self")/$target ;;
+    esac
+done
+
+here=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd)
+if [ ! -d "$here/skyfish" ]; then
+    echo "skyfish: package directory not found next to $self" >&2
+    exit 1
+fi
+
+exec env PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m skyfish "$@"

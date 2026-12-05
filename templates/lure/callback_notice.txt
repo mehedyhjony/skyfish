@@ -1,0 +1,10 @@
+Subject: payment on {{sender_org}} card ending {{last4}}
+
+{{preferred_name}},
+
+A charge of {{charge_amount}} was authorised on the {{sender_org}} card ending {{last4}} at {{merchant_name}} on {{charge_date}}.
+
+If this was not you, call the fraud line on {{callback_number}} before {{deadline}} and quote reference {{case_ref}}. The charge will settle automatically if it is not disputed.
+
+{{sender_name}}
+{{sender_title}}

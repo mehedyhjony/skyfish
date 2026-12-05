@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "note": "fields[] are dossier columns; any {{placeholder}} in the file is also required and is supplied with --set.",
+  "templates": {
+    "it_support": {
+      "kind": "pretext",
+      "path": "pretext/it_support.json",
+      "channel": "phone",
+      "levers": ["authority", "urgency"],
+      "fields": ["preferred_name", "title", "team", "manager", "tools", "hours"]
+    },
+    "helpdesk_mfa": {
+      "kind": "pretext",
+      "path": "pretext/helpdesk_mfa.json",
+      "channel": "phone",
+      "levers": ["authority", "liking"],
+      "fields": ["name", "preferred_name", "employee_id", "manager", "office", "start_date"]
+    },
+    "vendor_support": {
+      "kind": "pretext",
+      "path": "pretext/vendor_support.json",
+      "channel": "phone",
+      "levers": ["authority", "social_proof"],
+      "fields": ["preferred_name", "tools", "team"]
+    },
+    "email_invoice": {
+      "kind": "lure",
+      "path": "lure/email_invoice.txt",
+      "channel": "email",
+      "levers": ["urgency", "authority"],
+      "fields": ["preferred_name", "email"]
+    },
+    "email_shared_doc": {
+      "kind": "lure",
+      "path": "lure/email_shared_doc.txt",
+      "channel": "email",
+      "levers": ["liking", "social_proof"],
+      "fields": ["preferred_name", "email"]
+    },
+    "smishing_delivery": {
+      "kind": "lure",
+      "path": "lure/smishing_delivery.txt",
+      "channel": "sms",
+      "levers": ["urgency", "scarcity"],
+      "fields": ["phone"]
+    },
+    "vishing_helpdesk": {
+      "kind": "lure",
+      "path": "lure/vishing_helpdesk.txt",
+      "channel": "phone",
+      "levers": ["authority", "urgency"],
+      "fields": ["preferred_name", "title", "team"]
+    },
+    "callback_notice": {
+      "kind": "lure",
+      "path": "lure/callback_notice.txt",
+      "channel": "email",
+      "levers": ["urgency", "authority"],
+      "fields": ["preferred_name", "email"]
+    },
+    "in_person_contractor": {
+      "kind": "lure",
+      "path": "lure/in_person_contractor.txt",
+      "channel": "in_person",
+      "levers": ["authority", "liking"],
+      "fields": ["name", "office"]
+    }
+  }
+}

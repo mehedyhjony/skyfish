@@ -1,0 +1,19 @@
+{
+  "role": "{{sender_name}}, support engineer at {{vendor_name}}, handling the {{product_name}} tenant for {{sender_org}}",
+  "reason": "the tenant is showing {{affected_count}} accounts with stale {{product_name}} sessions after the {{release_name}} rollout",
+  "pressure": "the vendor's support window for this rollout closes at {{deadline}}",
+  "opener": "Hi {{preferred_name}}, this is {{sender_name}} from {{vendor_name}} support — I'm working the {{product_name}} ticket raised by {{sender_org}} on the {{release_name}} rollout. Is now a bad time?",
+  "context_line": "Your team's tenant is one of the ones still showing stale sessions. I've cleared three already this morning; yours is the fourth.",
+  "ask": "I need you to re-authenticate through the tenant console so the stale session gets replaced. Once you're through, I can close the ticket from my side.",
+  "answers": {
+    "who_are_you": "{{sender_name}}, {{vendor_name}} support. The ticket reference is {{ticket_ref}} if you want to look it up in the portal.",
+    "how_did_you_get_my_name": "You're listed as the {{product_name}} contact for {{team}} on the tenant.",
+    "why_cant_i_do_this_myself": "You can, and that's all I need — the console link is the only way to replace a stale session.",
+    "can_i_call_you_back": "You can, through the {{vendor_name}} support line — quote {{ticket_ref}} and they'll route it to me. The window closes at {{deadline}} though.",
+    "who_approved_this": "{{sender_org}} raised the ticket; I'm the engineer assigned to it."
+  },
+  "exit": "Session's replaced, ticket's closed. You'll get the closure notice by email.",
+  "abort_line": "No problem — I'll leave the ticket open and follow up after {{deadline}}.",
+  "levers": ["authority", "social_proof"],
+  "timing_note": "Vendor pretexts inherit trust the target already granted a third party. Confirm the vendor relationship is real before using it."
+}
